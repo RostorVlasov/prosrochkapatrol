@@ -1,8 +1,10 @@
 <template>
-  <LandingContainer class="py-12 sm:py-18 px-6">
+  <LandingContainer class="py-12 sm:py-18 px-6" :class="{ 'overflow-x-clip!': preview }">
 
     <!-- Заголовок -->
-    <HomeHero />
+    <slot name="hero">
+      <HomeHero />
+    </slot>
 
     <!-- Инициатива на РОИ -->
     <HomeInitiative />
@@ -16,10 +18,12 @@
     <LazyHomeApproach />
 
     <!-- Четыре шага -->
+    <slot name="before-process" />
     <LazyHomeProcess />
 
     <!-- Команда -->
     <LazyHomeTeam />
+    <slot name="after-team" />
 
     <!-- Новости -->
     <LazyHomeNews />
@@ -66,8 +70,10 @@ const { data, status } = await useApiFetch<ShopsResponse>('/api/shops', {
 const latestShops = computed(() => data.value?.docs ?? [])
 const shopsCount = computed(() => data.value?.totalDocs)
 
+const props = defineProps<{ preview?: boolean }>()
+
 useSeoMeta({
-    title: 'FreshCheck — общественный мониторинг магазинов Астрахани',
+    title: props.preview ? 'Что такое FreshCheck — гражданская инициатива Астрахани' : 'FreshCheck — общественный мониторинг магазинов Астрахани',
     description: 'Независимая проверка сроков годности и условий хранения в магазинах Астрахани. Честные обзоры, рейтинги и фотоотчёты от жителей города.',
     ogTitle: 'FreshCheck — общественный мониторинг магазинов Астрахани',
     ogDescription: 'Независимая проверка сроков годности и условий хранения в магазинах Астрахани.',

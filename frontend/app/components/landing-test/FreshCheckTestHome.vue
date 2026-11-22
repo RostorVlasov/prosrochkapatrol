@@ -1,134 +1,63 @@
 <script setup lang="ts">
 import { TELEGRAM_FOUNDER } from '~/data/social'
-
-const resources = [
-  {
-    title: 'Обзоры магазинов',
-    description: 'Результаты прошлых визитов с фотографиями и пояснениями.',
-    link: '/product-review',
-    icon: 'i-ph-storefront',
-  },
-  {
-    title: 'Документы проекта',
-    description: 'Как устроен FreshCheck и по каким правилам мы работаем.',
-    link: '/docs',
-    icon: 'i-ph-file-text',
-  },
-  {
-    title: 'Публикации',
-    description: 'Новости проекта и материалы о правах покупателей.',
-    link: '/news',
-    icon: 'i-ph-newspaper',
-  },
-]
 </script>
 
 <template>
-  <div class="test-home mx-auto max-w-[90rem] bg-beige-50/90 px-4 dark:bg-gray-900/90 pb-16 pt-5 sm:px-8 sm:pt-8 lg:px-10 xl:px-14">
-    <section class="hero rounded-[1.75rem] border border-beige-200 bg-beige-50 dark:border-gray-600 dark:bg-gray-800" aria-labelledby="test-title">
-      <div class="hero-copy">
-        <div class="flex items-center gap-2 text-sm font-semibold text-beige-700 dark:text-beige-200">
+  <header class="mx-auto max-w-7xl pt-5 sm:pt-10" aria-labelledby="freshcheck-intro">
+    <div class="grid items-center gap-9 lg:grid-cols-[1.04fr_1fr] lg:gap-12">
+      <div class="relative z-10">
+        <p class="inline-flex items-center gap-2 rounded-full border border-beige-200 bg-beige-50 px-3 py-2 text-sm font-semibold text-beige-700 dark:border-gray-500 dark:bg-gray-800 dark:text-beige-200">
           <UIcon name="i-ph-map-pin" class="size-4" aria-hidden="true" />
           Гражданская инициатива · Астрахань
-        </div>
-        <h1 id="test-title" class="hero-title mt-5 text-slate dark:text-white">
-          Что такое<br> <span class="italic text-beige-600 dark:text-beige-300">FreshCheck?</span>
+        </p>
+        <h1 id="freshcheck-intro" class="mt-5 text-[clamp(2.3rem,5.25vw,5.4rem)] leading-[.99] tracking-[-.065em] text-slate dark:text-white">
+          Покупки, в которых<br class="hidden xl:block"> хочется быть <span class="text-beige-600 italic dark:text-beige-300">уверенным</span>
         </h1>
-        <p class="mt-5 max-w-[31rem] text-base leading-relaxed text-beige-800 dark:text-beige-100 sm:text-lg">
-          Мы жители Астрахани. Проводили общественный мониторинг магазинов, а сейчас помогаем покупателям
-          разобраться, куда обратиться, если с покупкой что-то пошло не так.
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-beige-800 dark:text-beige-100 sm:text-lg">
+          <strong class="font-bold text-slate dark:text-white">FreshCheck</strong> — независимая инициатива жителей Астрахани.
+          Мы смотрели сроки годности и условия хранения на полках, обсуждали замечания с магазинами и публиковали обзоры.
+          Сейчас мы помогаем покупателям подготовить обращения.
         </p>
         <div class="mt-7 flex flex-wrap gap-3">
           <UButton :to="TELEGRAM_FOUNDER" target="_blank" rel="noopener noreferrer" label="Помощь с обращением" icon="i-ph-chat-circle-dots" color="neutral" size="lg" class="rounded-xl px-4 py-3" />
-          <a href="#how-it-worked" class="inline-flex items-center gap-2 rounded-xl border border-beige-300 bg-beige-50 px-4 py-3 text-sm font-semibold text-beige-800 transition-colors hover:bg-beige-100 dark:border-gray-500 dark:bg-gray-800 dark:text-beige-100 dark:hover:bg-gray-700">
+          <a href="#what" class="inline-flex items-center gap-2 rounded-xl border border-beige-300 bg-beige-50 px-4 py-3 text-sm font-semibold text-beige-800 transition-colors hover:bg-beige-100 dark:border-gray-500 dark:bg-gray-800 dark:text-beige-100 dark:hover:bg-gray-700">
             <UIcon name="i-ph-list-magnifying-glass" class="size-5" aria-hidden="true" />
-            Как это работало
+            Как мы работали
           </a>
         </div>
       </div>
-      <figure class="hero-figure relative isolate overflow-hidden rounded-[1.35rem] bg-[#a28a78]">
-        <img src="/landing-test/monitoring-poster.webp" width="640" height="512" alt="Демонстрационная упаковка товара с датой годности на этикетке" fetchpriority="high" class="h-full w-full object-cover">
-        <figcaption class="absolute bottom-3 left-3 rounded-full bg-[#282019]/85 px-3 py-1.5 text-xs font-semibold text-beige-50 sm:bottom-4 sm:left-4">
-          Пример упаковки
-        </figcaption>
-      </figure>
-    </section>
-
-    <section class="mt-5 grid gap-x-8 gap-y-2 rounded-2xl border border-beige-200 bg-beige-100/80 px-5 py-5 dark:border-gray-600 dark:bg-gray-800 sm:px-7 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:items-center" aria-labelledby="test-status">
-      <h2 id="test-status" class="flex items-start gap-2.5 text-base font-bold text-beige-900 dark:text-beige-100">
-        <UIcon name="i-ph-chat-circle-text" class="mt-0.5 size-5 shrink-0 text-beige-600 dark:text-beige-300" aria-hidden="true" />
-        Чем помогаем сейчас
-      </h2>
-      <p class="text-sm leading-relaxed text-beige-800 dark:text-beige-100">
-        В Telegram подскажем, куда написать по поводу просроченного товара и какие фотографии добавить к обращению.
-      </p>
-    </section>
-
-    <FreshCheckScrollStory />
-
-    <section class="section-space grid gap-8 border-t border-beige-200 pt-10 dark:border-gray-600 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-12" aria-labelledby="test-team">
-      <div>
-        <p class="section-label">Люди проекта</p>
-        <h2 id="test-team" class="section-title mt-3">Кто стоит за <span>FreshCheck</span></h2>
-        <p class="mt-4 max-w-xl leading-relaxed text-beige-800 dark:text-beige-100">
-          FreshCheck запустили жители Астрахани. Участники проекта работают добровольно. Мы можем поделиться замечаниями с магазином и помочь составить обращение, а официальные проверки проводят надзорные органы.
-        </p>
-      </div>
-      <div class="rounded-2xl border border-beige-200 bg-beige-50 p-5 dark:border-gray-600 dark:bg-gray-800 sm:p-6">
-        <div class="badge-pair mx-auto mb-5 flex w-full max-w-[15.5rem] flex-col gap-1">
-          <img src="/landing-test/badge-participant.webp" alt="Бейдж участника FreshCheck с номером P07-AST" width="640" height="230" loading="lazy" decoding="async" class="badge-image self-start">
-          <img src="/landing-test/badge-founder.webp" alt="Бейдж основателя FreshCheck с номером P01-ASTR" width="640" height="230" loading="lazy" decoding="async" class="badge-image self-end">
+      <div class="hero-art relative isolate overflow-hidden rounded-[1.75rem] bg-[#e7d2ba] px-6 sm:px-9" aria-hidden="true">
+        <div class="hero-grid absolute inset-0" />
+        <div class="hero-card relative mx-auto flex w-full max-w-[26rem] -rotate-4 flex-col gap-5 rounded-[1.4rem] border border-[#ddc5ad] bg-[#fff8ed] px-5 py-6 text-[#352b25] sm:gap-7 sm:p-8">
+          <img src="/LogoFreshCheckOsnSVG.svg" alt="" width="1823" height="450" class="h-auto w-36 sm:w-44">
+          <div class="flex items-center justify-between gap-2 border-t border-[#d9c8b8] pt-5">
+            <div>
+              <p class="text-xs font-semibold text-[#756152]">На что смотрели</p>
+              <div class="mt-1 text-lg font-bold sm:text-2xl">Срок годности</div>
+            </div>
+            <span class="rounded-full bg-[#31574a] p-2.5 text-[#f4f7ec] sm:p-3"><UIcon name="i-ph-magnifying-glass" class="block size-5 sm:size-6" /></span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs font-semibold text-[#5a4839] sm:text-sm">
+            <span class="rounded-lg bg-[#f0e3d3] px-3 py-2">Хранение</span>
+            <span class="rounded-lg bg-[#f0e3d3] px-3 py-2">Упаковка</span>
+          </div>
         </div>
-        <h3 class="text-lg font-bold text-slate dark:text-white">Бейджи участников</h3>
-        <p class="mt-2 text-sm leading-relaxed text-beige-800 dark:text-beige-100">По номеру на бейдже можно проверить, действительно ли человек участвует в проекте.</p>
-        <NuxtLink to="/badges" class="small-link mt-3 inline-block">Проверить номер бейджа</NuxtLink>
+        <div class="hero-tag absolute bottom-[13%] right-[7%] flex rotate-6 items-center gap-2 rounded-full bg-[#31574a] px-4 py-2 text-sm font-semibold text-[#f4f7ec] shadow-lg">
+          <UIcon name="i-ph-map-pin" class="size-4" /> Астрахань
+        </div>
       </div>
-    </section>
-
-    <section class="section-space border-t border-beige-200 pt-10 dark:border-gray-600" aria-labelledby="test-resources">
-      <p class="section-label">Материалы FreshCheck</p>
-      <h2 id="test-resources" class="section-title mt-3">Что можно <span>посмотреть</span></h2>
-      <div class="mt-6 grid gap-3 sm:grid-cols-3">
-        <NuxtLink v-for="resource in resources" :key="resource.link" :to="resource.link" class="resource-card rounded-2xl border border-beige-200 bg-beige-50 p-5 transition-colors hover:border-beige-400 hover:bg-beige-100 dark:border-gray-600 dark:bg-gray-800 dark:hover:border-beige-400 dark:hover:bg-gray-700">
-          <UIcon :name="resource.icon" class="mb-4 size-6 text-beige-600 dark:text-beige-300" aria-hidden="true" />
-          <h3 class="text-base font-bold text-slate dark:text-white">{{ resource.title }}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-beige-800 dark:text-beige-100">{{ resource.description }}</p>
-        </NuxtLink>
-      </div>
-    </section>
-
-    <section class="section-space flex flex-wrap items-center justify-between gap-6 rounded-[1.5rem] bg-surface-base px-5 py-7 text-beige-50 sm:px-8 lg:px-10 lg:py-10" aria-labelledby="test-contact">
-      <div class="max-w-xl">
-        <h2 id="test-contact" class="text-2xl font-black tracking-tight sm:text-3xl">Нужна помощь с обращением?</h2>
-        <p class="mt-2 leading-relaxed text-beige-100">Расскажи, что произошло. Подскажем, куда обратиться и что указать в обращении.</p>
-      </div>
-      <UButton :to="TELEGRAM_FOUNDER" target="_blank" rel="noopener noreferrer" icon="i-ph-telegram-logo" label="Написать в Telegram" color="neutral" variant="outline" size="lg" class="rounded-xl px-4 py-3 text-white ring-beige-300/60 hover:bg-white/10" />
-    </section>
-  </div>
+    </div>
+  </header>
 </template>
 
 <style scoped>
-.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); padding: 0.75rem; gap: 0.75rem; }
-.hero-copy { align-self: center; padding: clamp(1.25rem, 3.5vw, 4rem); }
-.hero-title { font-size: clamp(2.65rem, 5.5vw, 6rem); letter-spacing: -.078em; line-height: .98; }
-.hero-figure { min-height: 25rem; }
-.hero-figure img { position: absolute; inset: 0; }
-.section-space { margin-top: clamp(3.75rem, 8vw, 7.5rem); }
-.section-label { color: var(--color-beige-700); font-size: .875rem; font-weight: 600; }
-.section-title { color: var(--color-slate); font-size: clamp(2rem, 4vw, 4rem); letter-spacing: -.06em; line-height: 1; }
-.section-title span { color: var(--color-beige-600); font-style: italic; }
-.small-link { color: var(--color-beige-700); text-decoration: underline; text-underline-offset: 3px; font-size: .875rem; font-weight: 700; }
-:global(.dark) .section-label, :global(.dark) .small-link { color: var(--color-beige-200); }
-:global(.dark) .section-title { color: white; }
-:global(.dark) .section-title span { color: var(--color-beige-300); }
-.badge-image { width: 85%; border-radius: .5rem; box-shadow: 0 3px 0 #383736, 0 7px 12px #29211a2b; }
-.badge-image:first-child { transform: rotate(-5deg); }
-.badge-image:last-child { transform: rotate(4deg); }
-@media (max-width: 820px) {
-  .hero { grid-template-columns: minmax(0, 1fr); }
-  .hero-figure { min-height: 0; aspect-ratio: 1.3; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .test-home :deep(*) { scroll-behavior: auto; transition: none; }
+.hero-art { display: grid; align-items: center; min-height: clamp(19rem, 34vw, 32rem); background: radial-gradient(ellipse at 35% 25%, #fff3df 2%, #e7d2ba 63%, #b89b81 100%); }
+.hero-grid { background-image: radial-gradient(#70574733 1px, transparent 1px); background-size: 18px 18px; mask-image: radial-gradient(ellipse at center, transparent 20%, #000 90%); }
+.hero-card { box-shadow: 0 15px 0 -7px #9a765b75, 0 32px 40px -19px #4831228a; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-card { animation: enter-card .75s cubic-bezier(.2,.75,.2,1) both; }
+  .hero-tag { animation: enter-tag .75s .18s cubic-bezier(.2,.75,.2,1) both; }
+  @keyframes enter-card { from { opacity: 0; transform: translateY(1.1rem) rotate(-8deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
+  @keyframes enter-tag { from { opacity: 0; transform: translateY(.8rem); } to { opacity: 1; transform: translateY(0); } }
 }
 </style>
