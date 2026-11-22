@@ -11,6 +11,7 @@ export default defineNuxtConfig({
 
   routeRules: {
     '/': { isr: 3600 },
+    '/test': { robots: 'noindex, follow' },
     '/badges/**': { isr: 3600 },
     '/contact': { isr: false, headers: { 'cache-control': 'no-store' } },
     '/contact/**': { isr: false, headers: { 'cache-control': 'no-store' } },
@@ -97,7 +98,7 @@ export default defineNuxtConfig({
   },
 
   sitemap: {
-    exclude: ['/contact', '/contact/**'],
+    exclude: ['/contact', '/contact/**', '/test'],
     sources: ['/api/__sitemap__/urls'],
     cacheMaxAgeSeconds: 60 * 60,
   },
