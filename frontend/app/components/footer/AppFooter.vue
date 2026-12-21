@@ -84,7 +84,7 @@
                         Над сайтом работали
                     </h2>
                     <Mervik class="max-w-full" />
-                    <div class="flex items-center gap-3 rounded-2xl border border-beige-100 bg-white px-4 py-3 dark:border-white/10 dark:bg-neutral-950/80">
+                    <a href="https://rumiscola.ru/" class="flex items-center gap-3 rounded-2xl border border-beige-100 bg-white px-4 py-3 transition-colors hover:border-beige-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-beige-500 dark:border-white/10 dark:bg-neutral-950/80 dark:hover:border-beige-500">
                         <div class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-beige-100 dark:bg-white/10">
                             <img src="/velrom-studio.svg" alt="" width="24" height="28" class="w-6 h-7 object-contain" />
                         </div>
@@ -92,7 +92,7 @@
                             <div class="text-sm font-semibold text-slate dark:text-white">Velrom Studio</div>
                             <div class="text-xs text-gray-500 dark:text-beige-100/60">Дизайн и фронтенд</div>
                         </div>
-                    </div>
+                    </a>
                 </div>
 
                 <p class="max-w-4xl text-[11px] text-gray-400 dark:text-beige-100/40 md:text-right">
