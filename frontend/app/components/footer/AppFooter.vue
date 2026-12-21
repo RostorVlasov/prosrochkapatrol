@@ -79,8 +79,18 @@
             </div>
 
             <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pt-5 mt-5 border-t border-beige-100 dark:border-gray-700">
-                <div class="w-max">
-                    <Mervik />
+                <div class="flex w-64 max-w-full shrink-0 flex-col gap-2">
+                    <h2 class="text-[10px] uppercase tracking-[0.2em] text-gray-500 dark:text-beige-100/60">
+                        Над сайтом работали
+                    </h2>
+                    <Mervik class="max-w-full" />
+                    <div class="flex items-center gap-3 rounded-2xl border border-beige-100 bg-white px-4 py-3 dark:border-white/10 dark:bg-neutral-950/80">
+                        <span aria-hidden="true" class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-beige-100 font-semibold text-slate dark:bg-white/10 dark:text-white">V</span>
+                        <div class="min-w-0 leading-tight">
+                            <div class="text-sm font-semibold text-slate dark:text-white">Роман Трошин</div>
+                            <div class="text-xs text-gray-500 dark:text-beige-100/60">Дизайн и фронтенд</div>
+                        </div>
+                    </div>
                 </div>
 
                 <p class="max-w-4xl text-[11px] text-gray-400 dark:text-beige-100/40 md:text-right">
