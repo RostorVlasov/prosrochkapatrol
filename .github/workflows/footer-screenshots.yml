@@ -1,0 +1,77 @@
+name: FreshCheck footer screenshots
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - frontend/app/components/footer/**
+      - frontend/public/velrom-studio.svg
+      - .github/workflows/footer-screenshots.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build FreshCheck
+        working-directory: frontend
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright==1.58.0
+          python -m playwright install --with-deps chromium
+      - name: Capture the rendered footer
+        env:
+          HOST: 127.0.0.1
+          PORT: '3000'
+          NUXT_API_URL: http://127.0.0.1:9
+          NUXT_PUBLIC_API_URL: http://127.0.0.1:9
+        run: |
+          set -euo pipefail
+          node frontend/.output/server/index.mjs > /tmp/freshcheck-preview.log 2>&1 &
+          trap 'kill "$!" 2>/dev/null || true' EXIT
+          for i in {1..30}; do
+            curl -fsS http://127.0.0.1:3000/ -o /dev/null && break
+            sleep 1
+          done
+          mkdir -p screenshots
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright, expect
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              for name, width, height in [('desktop', 1440, 900), ('mobile', 390, 844)]:
+                  page = browser.new_page(viewport={'width': width, 'height': height}, color_scheme='light')
+                  page.route('**/*', lambda route: route.continue_() if route.request.url.startswith('http://127.0.0.1:3000/') else route.abort())
+                  page.goto('http://127.0.0.1:3000/', wait_until='domcontentloaded')
+                  footer = page.locator('footer').filter(has_text='Velrom Studio')
+                  expect(footer.get_by_text('MerVik', exact=True)).to_be_visible()
+                  expect(footer.get_by_text('Velrom Studio', exact=True)).to_be_visible()
+                  logo = footer.locator('img[src="/velrom-studio.svg"]')
+                  expect(logo).to_be_visible()
+                  expect(logo).to_have_js_property('complete', True)
+                  assert logo.evaluate('(img) => img.naturalWidth > 0'), 'Velrom Studio logo did not load'
+                  footer.scroll_into_view_if_needed()
+                  page.evaluate('document.fonts.ready')
+                  footer.screenshot(path=f'screenshots/freshcheck-footer-{name}.png', animations='disabled')
+                  page.close()
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: freshcheck-footer-screenshots
+          path: screenshots/*.png
+          if-no-files-found: error
+          retention-days: 7
